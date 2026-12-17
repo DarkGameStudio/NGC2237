@@ -55,7 +55,41 @@ Sub Hexagon
     Dim dot18 As float = 2.71828
     const dot19 = Edge / permission_level
 End Sub
-
+Function RectangularCoordinate() As Integer 
+    Dim X AS SINGLE  
+    Dim Y AS SINGLE
+    Dim Z AS SINGLE
+    RectangulartoSphere
+End Function
+Function AffineCoordinate() As Float
+   ReDIM X AS Float
+   ReDIM Y AS Float
+   ReDIM Z As Float
+End Function
+Function SphereCoordinate() As Double
+    ReDIM r AS Integer
+    ReDIM theta AS Integer
+    ReDIM phi AS Integer
+End Function
+Function RectangulartoSphere(ByVal X , ByVal Y , ByVal Z ) As SphereCoordinate
+const r = Sqrt(X * X + Y * Y + Z * Z)
+const theta = Atan2(Y, X)
+const phi = Atan2(Sqrt(X * X + Y * Y), Z)
+  
+Byref X = r * SIN(theta) * COS(phi)
+Byref Y = r * SIN(theta) * SIN(phi)
+Byref Z = r * COS(theta)
+Redim X ^ 2 + Y ^ 2 = Z ^ 2
+End Function
+                            
+Module Coordinate
+  Sub ARSCoordinate
+      this.X = AffineCoordinate
+      this.Y = RectangularCoordinate
+      this.Z = SphereCoordinate
+      X ^ 5 === Y ^ 4 == Z ^ 3
+End Sub
+End Module
 Function Heptagon
     ReDim 1/7 Inherits MyBase
     ReDim 2/7 Inherits MyBase
